@@ -1,0 +1,258 @@
+@import url("https://fonts.googleapis.com/css2?family=Imperial+Script&family=Lora:ital,wght@0,400..700;1,400..700&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
+
+body {
+  font-family: Montserrat;
+  color: #efbbcc;
+  background-color: #ffeced;
+  text-align: center;
+  margin: 0;
+  letter-spacing: 2px;
+}
+
+h1 {
+  background-color: #fddde6;
+  color: #efbbcc;
+  text-align: center;
+  font-family: Imperial Script;
+  font-size: 3rem;
+}
+
+h2 {
+  font-size: 2rem;
+  text-align: center;
+  font-family: Imperial Script;
+}
+
+h3 {
+  font-size: 2rem;
+  text-align: center;
+  font-family: Imperial Script;
+}
+
+h4 {
+  font-size: 1.5rem;
+  font-family: Imperial Script;
+  text-align: center;
+}
+
+ul li {
+  text-align: left;
+  list-style-type: none;
+}
+
+.label {
+  font-weight: bold;
+}
+
+header {
+  background-color: #fddde6;
+  padding: 1rem;
+  margin: 0;
+  border-radius: 10px;
+}
+
+nav ul {
+  list-style-type: none;
+  padding: 1rem;
+  display: flex;
+  gap: 2rem;
+  flex-flow: row wrap;
+  justify-content: center;
+  align-items: center;
+}
+
+nav a {
+  font-weight: bold;
+  color: white;
+  display: flex;
+  text-align: center;
+  text-decoration: none;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+nav a:hover {
+  background-color: #efbbcc;
+  color: #d20a2e;
+}
+
+.button {
+  background-color: white;
+  color: #efbbcc;
+  border-radius: 10px;
+}
+
+.button:hover {
+  color: white;
+  background-color: #df9aaf;
+}
+.personal,
+.work {
+  padding: 1rem;
+}
+
+.pets {
+  background-color: #fddde6;
+  color: #efbbcc;
+  border-radius: 20px;
+  padding: 1rem;
+}
+
+.routine,
+.goals {
+  background-color: #f9f3dc;
+  padding: 1rem;
+  border-radius: 50px;
+}
+
+.software {
+  padding: 2rem;
+}
+
+.button-container {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.button1,
+.button2,
+.button3,
+.button4,
+.button5 {
+  background-color: white;
+  color: #efbbcc;
+  border-radius: 10px;
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  text-align: center;
+}
+
+.card-container {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.work {
+  display: flex;
+  flex-direction: column;
+}
+
+.work-list {
+  list-style: none;
+  padding: 0.5rem 0;
+  margin: 0 0 1rem 0;
+  text-align: left;
+}
+
+@media (min-width: 550px) {
+  .card-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .personal {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .hobbies {
+    grid-column: 1/3;
+  }
+  .travel {
+    grid-column: 2/3;
+    grid-row: 1;
+  }
+  .pets {
+    grid-column: 1/3;
+  }
+  .routine {
+    grid-column: 2;
+  }
+  .extra-space {
+    gap: 40px;
+  }
+  .software {
+    grid-column: 1/3;
+    padding-bottom: 4rem;
+  }
+  .goals {
+    grid-column: 1/3;
+  }
+}
+
+@media (min-width: 800px) {
+  .card-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .personal {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .goals {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .hobbies {
+    grid-column: 1/4;
+    grid-row: 2;
+    padding-bottom: 2rem;
+    border: thick double #a22452;
+  }
+  .pets {
+    grid-column: 1/4;
+    grid-row: 3;
+  }
+  .travel {
+    grid-column: 1/4;
+    grid-row: 4;
+  }
+  .software {
+    grid-column: 1/4;
+    padding-bottom: 4rem;
+    grid-row: 5;
+    border: thick double #a22452;
+  }
+  .routine {
+    grid-column: 2;
+    grid-row: 6;
+  }
+  .work {
+    grid-column: 1;
+    grid-row: 6;
+  }
+}
+
+@media (max-width: 790px) {
+  nav ul {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+  }
+  nav a {
+    display: block;
+    width: 100%;
+    text-align: center;
+    background-color: #efbbcc;
+    color: white;
+  }
+
+  nav a:hover {
+    background-color: #d20a2e;
+    color: white;
+  }
+}
+
+
+.image-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  width: 300px;
+}
+
+.image-grid img.bild {
+  height: 400px;
+  width: auto;
+  padding: 1rem;
+}

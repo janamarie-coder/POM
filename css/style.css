@@ -1,5 +1,10 @@
 @import url("https://fonts.googleapis.com/css2?family=Imperial+Script&family=Lora:ital,wght@0,400..700;1,400..700&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
 
+/* ===== SMOOTH SCROLL ===== */
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: Montserrat;
   color: #efbbcc;
@@ -9,12 +14,15 @@ body {
   letter-spacing: 2px;
 }
 
+/* ===== ANIMATED HEADER ===== */
 h1 {
   background-color: #fddde6;
   color: #efbbcc;
   text-align: center;
   font-family: Imperial Script;
   font-size: 3rem;
+  animation: fadeSlideDown 1s ease forwards;
+  opacity: 0;
 }
 
 h2 {
@@ -44,13 +52,17 @@ ul li {
   font-weight: bold;
 }
 
+/* ===== HEADER ===== */
 header {
   background-color: #fddde6;
   padding: 1rem;
   margin: 0;
   border-radius: 10px;
+  animation: fadeSlideDown 0.8s ease forwards;
+  opacity: 0;
 }
 
+/* ===== NAV ===== */
 nav ul {
   list-style-type: none;
   padding: 1rem;
@@ -69,26 +81,49 @@ nav a {
   text-decoration: none;
   padding: 10px;
   border-radius: 10px;
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
 }
 
 nav a:hover {
   background-color: #efbbcc;
   color: #d20a2e;
+  transform: translateY(-2px);
 }
 
 .button {
   background-color: white;
   color: #efbbcc;
   border-radius: 10px;
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
 }
 
 .button:hover {
   color: white;
   background-color: #df9aaf;
+  transform: translateY(-2px);
 }
+
+/* ===== CARDS WITH HOVER LIFT ===== */
 .personal,
 .work {
   padding: 1rem;
+  border-radius: 16px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.personal:hover,
+.work:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(210, 10, 46, 0.12);
+}
+
+.hobbies {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hobbies:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(210, 10, 46, 0.1);
 }
 
 .pets {
@@ -96,6 +131,12 @@ nav a:hover {
   color: #efbbcc;
   border-radius: 20px;
   padding: 1rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pets:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(210, 10, 46, 0.12);
 }
 
 .routine,
@@ -103,8 +144,27 @@ nav a:hover {
   background-color: #f9f3dc;
   padding: 1rem;
   border-radius: 50px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
+.routine:hover,
+.goals:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(162, 36, 82, 0.15);
+}
+
+.travel {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-radius: 16px;
+  padding: 1rem;
+}
+
+.travel:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(210, 10, 46, 0.1);
+}
+
+/* ===== SOFTWARE BUTTONS ===== */
 .software {
   padding: 2rem;
 }
@@ -127,8 +187,21 @@ nav a:hover {
   text-decoration: none;
   padding: 0.5rem 1rem;
   text-align: center;
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
+.button1:hover,
+.button2:hover,
+.button3:hover,
+.button4:hover,
+.button5:hover {
+  background-color: #efbbcc;
+  color: white;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(210, 10, 46, 0.2);
+}
+
+/* ===== GRID LAYOUT ===== */
 .card-container {
   display: grid;
   grid-template-columns: 1fr;
@@ -146,6 +219,64 @@ nav a:hover {
   text-align: left;
 }
 
+/* ===== IMAGE GRID FIXED ===== */
+.image-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  width: 100%;
+  max-width: 900px;
+  margin: 1rem auto;
+  padding: 0 1rem;
+  box-sizing: border-box;
+}
+
+.image-grid img.bild {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 12px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: block;
+}
+
+.image-grid img.bild:hover {
+  transform: scale(1.04);
+  box-shadow: 0 10px 25px rgba(162, 36, 82, 0.25);
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Staggered card animations on load */
+.card-container > div {
+  animation: fadeIn 0.7s ease forwards;
+  opacity: 0;
+}
+.card-container > div:nth-child(1) { animation-delay: 0.2s; }
+.card-container > div:nth-child(2) { animation-delay: 0.35s; }
+.card-container > div:nth-child(3) { animation-delay: 0.5s; }
+.card-container > div:nth-child(4) { animation-delay: 0.65s; }
+.card-container > div:nth-child(5) { animation-delay: 0.8s; }
+.card-container > div:nth-child(6) { animation-delay: 0.95s; }
+.card-container > div:nth-child(7) { animation-delay: 1.1s; }
+.card-container > div:nth-child(8) { animation-delay: 1.25s; }
+
+/* ===== RESPONSIVE ===== */
 @media (min-width: 550px) {
   .card-container {
     display: grid;
@@ -177,6 +308,14 @@ nav a:hover {
   }
   .goals {
     grid-column: 1/3;
+  }
+
+  .image-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .image-grid img.bild {
+    height: 220px;
   }
 }
 
@@ -221,6 +360,20 @@ nav a:hover {
     grid-column: 1;
     grid-row: 6;
   }
+
+  .image-grid img.bild {
+    height: 300px;
+  }
+}
+
+@media (max-width: 600px) {
+  .image-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .image-grid img.bild {
+    height: 180px;
+  }
 }
 
 @media (max-width: 790px) {
@@ -241,18 +394,4 @@ nav a:hover {
     background-color: #d20a2e;
     color: white;
   }
-}
-
-
-.image-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-  width: 300px;
-}
-
-.image-grid img.bild {
-  height: 400px;
-  width: auto;
-  padding: 1rem;
 }
